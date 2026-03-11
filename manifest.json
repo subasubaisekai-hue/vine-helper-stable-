@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Vineヘルパー",
+  "version": "9",
+  "description": "0.11.0固定5タブ＋開始時タブ生成3秒間隔 / 追加: 空タブ=無し表示、注文確定通知音(ON/OFF)、停止時に拡張生成タブのみ閉じる、開くタブON/OFF、設定のエクスポート/インポート(マージ)",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabs",
+    "windows"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "list.html",
+        "status.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://www.amazon.co.jp/*"
+  ],
+  "version_name": "v9"
+}

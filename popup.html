@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="popup.css">
+</head><body>
+
+<h3>Vine Helper 0.11.3.0</h3>
+
+<div class="tabbar">
+  <button class="tabbtn active" data-tab="main">メイン</button>
+  <button class="tabbtn" data-tab="high">高額</button>
+  <button class="tabbtn" data-tab="genre">ジャンル</button>
+  <button class="tabbtn" data-tab="logs">ログ</button>
+</div>
+
+<div class="tab active" id="tab-main">
+  <button id="start">開始</button>
+  <button id="stop">停止</button>
+  <label class="inlineChk"><input type="checkbox" id="ngCollapseToggle"> NG商品を折りたたむ</label>
+  
+  
+  <div class="statusRow">
+  <div id="state"><small>状態: -</small></div>
+  <div class="speedWrap">
+    <label>速度</label>
+    <input id="speedRange" type="range" min="3" max="20" step="0.5" value="20">
+    <div class="speedVal" id="speedVal">最速（3.0s〜5.0s）</div>
+  </div>
+</div>
+
+  <div class="card" style="margin-top:10px">
+    <h4 style="margin:0 0 6px 0;">優先チェック（監視）</h4>
+    <div class="tabtoggles">
+      <label class="toggle"><input type="checkbox" id="prio🔊 おすすめ"><span>potluck（専用）</span></label>
+      <label class="toggle"><input type="checkbox" id="prioEncore"><span>encore（追加）</span></label>
+      <label class="toggle"><input type="checkbox" id="prioLastChance"><span>last_chance（みんな）</span></label>
+    </div>
+    <small>※ チェックしたURLを優先して監視/自動クリックします（重なりそうな場合は優先URLが先）</small>
+  </div>
+  
+  <div class="card" style="margin-top:10px">
+    <h4 style="margin:0 0 6px 0;">開くタブ</h4>
+    <div class="tabtoggles">
+      <label class="toggle"><input type="checkbox" id="tabEnable0"><span>🔊 おすすめ</span></label>
+      <label class="toggle"><input type="checkbox" id="tabEnable1"><span>すべて</span></label>
+      <label class="toggle"><input type="checkbox" id="tabEnable2"><span>追加1</span></label>
+      <label class="toggle"><input type="checkbox" id="tabEnable3"><span>追加2</span></label>
+      <label class="toggle"><input type="checkbox" id="tabEnable4"><span>追加3</span></label>
+    </div>
+    <small>※ OFFのタブは開始時に開きません（稼働中に切替も可）</small>
+  </div>
+
+  <div class="box" id="slots"></div>
+
+  <hr>
+
+  <div><b>🔊 注文確定（安全）</b></div>
+  <button id="highBtn">🔊 注文確定OFF</button>
+  <small>ONのとき「該当ジャンルの🔊 注文合計/小計 >= 設定金額」で🔊 注文確定</small>
+
+  <hr>
+
+  <button id="openStatus">ステータス（別ウィンドウ）</button>
+  <button id="openList">設定一覧（別ウィンドウ）</button>
+</div>
+<div class="tab" id="tab-high">
+  <div class="card">
+    <h4>🔊 注文確定（安全スイッチ）</h4>
+    <button id="highBtn2">🔊 注文確定OFF</button>
+    <small>ONのとき「該当ジャンルの🔊 注文合計/小計 >= 設定金額」で🔊 注文確定</small>
+  </div>
+  <div id="highList"></div>
+  <small>※ ジャンルとワードの追加/削除は「ジャンル」タブで</small>
+</div>
+
+<div class="tab" id="tab-genre">
+  <div class="card">
+    <h4>ジャンル追加</h4>
+    <div class="row">
+      <input id="newGenreName" lang="ja" inputmode="text" style="ime-mode:active;" id="newGenreName" placeholder="例：食べ物">
+      <button id="addGenre" style="flex:0 0 90px">追加</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>ジャンル編集</h4>
+    <select id="genreSelect"></select>
+    <input id="genreMinPrice" type="number" placeholder="このジャンルの高額金額（円）">
+    <button id="saveGenrePrice">金額を保存</button>
+
+    <textarea id="genreWords" lang="ja" inputmode="text" style="ime-mode:active;" rows="2" placeholder="このジャンルの指定ワード（スペース/改行区切りで複数）"></textarea>
+    <button id="addGenreWords">ワード追加</button>
+
+    <div id="genreWordsList"></div>
+    <button id="deleteGenre" class="stopped">このジャンルを削除</button>
+  </div>
+
+  <div class="card">
+    <h4>NGワード（全ジャンル共通）</h4>
+    <textarea id="ngInput" lang="ja" inputmode="text" style="ime-mode:active;" rows="2" placeholder="スペース/改行区切りで複数"></textarea>
+    <button id="addNg">NG追加</button>
+    <div id="ngList"></div>
+  </div>
+</div>
+
+<div class="tab" id="tab-logs">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h4 style="margin:0;">ログ</h4>
+        <small>表示は最新200件（重複は省略）</small>
+      </div>
+      <div class="toggleline">
+        <label class="toggle">
+          <input type="checkbox" id="soundToggle" />
+          <span>🔊 注文 Sound</span>
+        </label>
+      </div>
+      <div class="sound-files">
+        <div class="sound-row">
+          <span class="sound-label">🔊 詳細</span>
+          <label class="upBtn">UP <input type="file" id="soundDetailFile" accept="audio/*"/ title="📂 音声を選択"></label>
+          <button id="clearSoundDetail" class="stopped mini">✖</button>
+        </div>
+        <div class="sound-row">
+          <span class="sound-label">🔊 注文</span>
+          <label class="upBtn">UP <input type="file" id="sound🔊 注文File" accept="audio/*"/ title="📂 音声を選択"></label>
+
+<div class="soundRow">
+<label>🔊 おすすめ</label>
+<label class="upBtn">UP <input type="file" id="sound🔊 おすすめFile" accept="audio/*" title="📂 音声を選択"></label>
+<button id="clearSound🔊 おすすめ">✖</button>
+</div>
+          <button id="clearSound🔊 注文" class="stopped mini">✖</button>
+        </div>
+        <small class="hint">small audio</small>
+      </div>
+
+    </div>
+
+    <div class="log-actions">
+      <button id="clearLogs" class="stopped">ログCLR</button>
+      <button id="exportLogsZip">ログをZIP保存</button>
+      <button id="resetRequested" class="stopped">リク到達リストをリセット</button>
+      <button id="resetExcluded" class="stopped">ASIN除外リストをリセット</button>
+    </div>
+
+    <div class="log-meta">
+      <small id="reqCount">リク到達: - 件</small>
+      <small id="exCount">ASIN除外: - 件</small>
+    </div>
+
+    <div class="ie-actions">
+      <button id="exportSettings">設定エクスポート</button>
+      <button id="importSettings">設定インポート</button>
+      <input id="importFile" type="file" accept="application/json,.json" style="display:none" />
+    </div>
+    <small>※ インポートは「マージ（不足分を補う）」で適用されます</small>
+  </div>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <div id="logSplit" class="log-split">
+    <div class="card log-pane">
+      <div class="pane-head"><strong>商品ログ</strong><small>（スキャン・リク・🔊 注文・スキップ等）</small></div>
+      <div id="logListItems" class="log-list-inner"></div>
+    </div>
+    <div class="card log-pane">
+      <div class="pane-head"><strong>技術ログ</strong><small>（tick/例外/注入/プローブ等）</small></div>
+      <div id="logListTech" class="log-list-inner"></div>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body></html>

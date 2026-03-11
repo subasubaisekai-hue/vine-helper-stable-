@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8"><title>ステータス</title>
+<style>
+body{font-family:Arial;padding:10px}
+#top{display:flex;justify-content:space-between;align-items:center}
+.box{display:flex;flex-wrap:wrap}
+.t{width:60px;height:60px;line-height:60px;margin:4px;border-radius:10px;color:#fff;text-align:center;background:#999;font-weight:bold;font-size:18px}
+.g{background:green}.b{background:blue}.r{background:red}.y{background:gold;color:#000}
+small{color:#666}
+</style></head><body>
+<div id="top"><b>タブステータス</b><button id="close">閉じる</button></div>
+<div><small>監=スキャン 開=詳細 請=リク 額=小計 成=確定 警=エラー 更=更新</small></div>
+<div class="box" id="slots"></div>
+<script src="status.js"></script>
+</body></html>

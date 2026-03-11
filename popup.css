@@ -1,0 +1,235 @@
+body{font-family:Arial;width:300px;margin:0;padding:10px;box-sizing:border-box}
+h3{margin:0 0 6px 0}
+button{width:100%;margin:4px 0;padding:6px 8px;cursor:pointer}
+.running{background:green;color:#fff}
+.stopped{background:red;color:#fff}
+.on{background:green;color:#fff}
+.off{background:red;color:#fff}
+small{color:#666}
+textarea,input,select{width:100%;box-sizing:border-box;padding:6px 8px;margin:4px 0}
+hr{margin:10px 0}
+.tabbar{display:flex;gap:6px;margin:6px 0 10px 0}
+.tabbtn{flex:1;border:1px solid #bbb;border-radius:8px;background:#f3f3f3}
+.tabbtn.active{background:#222;color:#fff;border-color:#222}
+.tab{display:none}
+.tab.active{display:block}
+.box{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.t{width:44px;height:44px;border-radius:8px;color:#fff;text-align:center;background:#999;font-weight:bold;display:flex;flex-direction:column;justify-content:center;line-height:16px}
+.g{background:green}.b{background:blue}.r{background:red}.y{background:gold;color:#000}
+.row{display:flex;gap:6px;align-items:center}
+.row > * {flex:1}
+.card{border:1px solid #ddd;border-radius:10px;padding:8px;margin:6px 0}
+.card h4{margin:0 0 6px 0}
+.pill{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:2px 8px;margin:2px 4px 0 0;font-size:12px;background:#fafafa}
+.pill button{width:auto;margin:0 0 0 6px;padding:0 6px;font-size:12px}
+.logitem{border-bottom:1px solid #eee;padding:6px 0}
+.logitem:last-child{border-bottom:none}
+.logtype{font-weight:bold;margin-right:6px}
+.logtime{color:#666;font-size:11px}
+
+.statusRow{display:flex;gap:8px;align-items:flex-start}
+.statusRow #state{flex:1}
+.statusRow .speedWrap{flex:1}
+.speedWrap label{display:block;font-size:11px;color:#666;margin-bottom:2px}
+.speedWrap input[type="range"]{width:100%}
+.speedWrap .speedVal{font-size:11px;color:#333;margin-top:2px;text-align:right}
+
+.toast{margin-top:6px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;background:#fffbe6;font-size:12px;}
+
+
+/* ---- logs UI polish ---- */
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggleline{display:flex;align-items:center;justify-content:flex-end}
+.toggle{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-size:12px;color:#333}
+.toggle input{width:auto;margin:0}
+
+.log-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.log-actions button{width:100%;margin:0}
+
+.log-meta{margin-top:6px;padding-top:6px;border-top:1px solid #eee}
+.log-list{max-height:360px;overflow:auto}
+.logitem{display:flex;flex-direction:column;gap:2px}
+.logline{display:flex;gap:6px;align-items:baseline}
+.logmsg{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.35}
+
+
+/* ---- tab enable toggles ---- */
+.tabtoggles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.tabtoggles .toggle{border:1px solid #eee;border-radius:10px;padding:6px 8px;background:#fafafa}
+
+/* ---- import/export ---- */
+.ie-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ie-actions button{width:100%;margin:0}
+
+
+
+
+/* log split */
+.log-split{display:flex;flex-direction:column;gap:8px;height:360px}
+.log-pane{flex:1;min-height:140px;display:flex;flex-direction:column}
+.pane-head{display:flex;gap:8px;align-items:baseline;justify-content:flex-start;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.08)}
+.log-list-inner{flex:1;overflow:auto;padding:6px 8px}
+
+
+/* sound file rows (minimal) */
+.sound-files{ margin-top:6px; display:flex; flex-direction:column; gap:6px; }
+.sound-row{ display:flex; align-items:center; gap:6px; }
+.sound-label{ width:88px; font-size:12px; opacity:0.9; }
+button.mini{ padding:4px 8px; font-size:12px; }
+
+.inlineChk{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px;opacity:.95;}
+
+
+.miniBtn{margin:6px 0; padding:4px 8px; font-size:12px;}
+
+
+
+/* ==== improved logs layout ==== */
+#tab-logs .card-head{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.sound-files{
+  border:1px solid #ddd;
+  border-radius:6px;
+  padding:6px;
+  margin-top:4px;
+}
+
+.sound-row, .soundRow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:4px;
+}
+
+.sound-label{
+  width:90px;
+  font-size:12px;
+}
+
+.log-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+
+.ie-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+
+.log-meta{
+  display:flex;
+  gap:10px;
+  margin-top:4px;
+}
+
+.log-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+
+.log-pane{
+  min-height:140px;
+}
+
+.log-list-inner{
+  max-height:220px;
+  overflow:auto;
+  font-size:12px;
+}
+
+
+
+/* icon style buttons for sound controls */
+.sound-row button,
+.soundRow button{
+  width:28px;
+  height:22px;
+  padding:0;
+  font-size:14px;
+  line-height:20px;
+}
+
+.sound-row input[type=file],
+.soundRow input[type=file]{
+  max-width:140px;
+  font-size:11px;
+}
+
+
+
+/* vertical clean layout for sound rows */
+.sound-files{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.sound-row, .soundRow{
+  display:grid;
+  grid-template-columns:70px 48px 28px;
+  align-items:center;
+}
+
+/* compact file button */
+.sound-row input[type=file],
+.soundRow input[type=file]{
+  width:48px;
+  font-size:0; /* hide default text */
+}
+
+/* Chrome file selector button styling */
+.sound-row input[type=file]::file-selector-button,
+.soundRow input[type=file]::file-selector-button{
+  font-size:11px;
+  padding:0 4px;
+}
+
+/* visually show UP using overlay text */
+.sound-row input[type=file]::before,
+.soundRow input[type=file]::before{
+  content:"UP";
+  position:absolute;
+  font-size:11px;
+}
+
+
+/* better UP button */
+.upBtn{
+  position:relative;
+  display:inline-block;
+  width:40px;
+  height:22px;
+  line-height:22px;
+  font-size:11px;
+  text-align:center;
+  border:1px solid #aaa;
+  border-radius:4px;
+  background:#f0f0f0;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+.upBtn input[type=file]{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+
+/* align rows nicely */
+.sound-row, .soundRow{
+  display:grid;
+  grid-template-columns:70px 40px 28px;
+  align-items:center;
+  gap:4px;
+}
